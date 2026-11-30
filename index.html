@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fênix BioTech — Conhecimento que Transforma e Evolui</title>
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-panel: #111116;
+      --neon-red: #ff2a1f;
+      --neon-orange: #ff6a00;
+      --neon-yellow: #ffc400;
+      --text-main: #f7f7fa;
+      --text-muted: #b6b6c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 62, 16, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 70%, rgba(255, 196, 0, 0.08), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      background: linear-gradient(90deg, #1b0705 0%, #2d0c05 50%, #1b0705 100%);
+      border-bottom: 1px solid rgba(255, 106, 0, 0.45);
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .top-banner-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--neon-yellow);
+    }
+
+    .top-banner-offer {
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .top-banner-offer strong {
+      color: var(--neon-yellow);
+    }
+
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 196, 0, 0.55);
+      color: var(--neon-yellow);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 12, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 106, 0, 0.3);
+      padding: 10px 14px;
+    }
+
+    .navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 196, 0, 0.5);
+      box-shadow: 0 0 14px rgba(255, 106, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--neon-red), var(--neon-orange), var(--neon-yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost,
+    .btn-primary,
+    .btn-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 106, 0, 0.4);
+    }
+
+    .btn-edit {
+      background: rgba(255, 196, 0, 0.14);
+      color: var(--neon-yellow);
+      border: 1px solid rgba(255, 196, 0, 0.55);
+    }
+
+    .btn-edit.active {
+      background: #22c55e;
+      color: #08110b;
+      border-color: #22c55e;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-orange), var(--neon-yellow));
+      color: #111;
+      box-shadow: 0 0 16px rgba(255, 106, 0, 0.45);
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 18px 24px;
+      text-align: center;
+    }
+
+    .hero-emblem-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 6px;
+      background: radial-gradient(circle, rgba(255, 196, 0, 0.55), rgba(255, 42, 31, 0.25) 68%, transparent 72%);
+      box-shadow: 0 0 36px rgba(255, 106, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .hero-emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 196, 0, 0.75);
+      background: #14141c;
+      color: #ffc400;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-quick-btn {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 10, 14, 0.92);
+      color: var(--neon-yellow);
+      border: 1px solid var(--neon-yellow);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-wordmark {
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1.05;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--neon-orange);
+      text-shadow: 0 0 22px rgba(255, 62, 16, 0.75);
+    }
+
+    .hero-biotech {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 5px;
+      color: var(--neon-orange);
+      margin-top: 4px;
+    }
+
+    .hero-slogan {
+      margin-top: 12px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      margin: 12px auto 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .filter-section {
+      max-width: 1180px;
+      margin: 10px auto 24px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 106, 0, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #111;
+      background: linear-gradient(135deg, var(--neon-orange), var(--neon-yellow));
+      border-color: var(--neon-yellow);
+    }
+
+    .catalog-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .catalog-card {
+      background: linear-gradient(180deg, #16161f 0%, #0e0e14 100%);
+      border: 1.5px solid rgba(255, 106, 0, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 22px rgba(255, 62, 16, 0.16);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-mini-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 196, 0, 0.55);
+    }
+
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--neon-yellow);
+      background: rgba(255, 106, 0, 0.16);
+      border: 1px solid rgba(255, 196, 0, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-visor {
+      border: 1px solid rgba(255, 196, 0, 0.35);
+      background: rgba(8, 8, 12, 0.75);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-note-preview {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 196, 0, 0.25);
+      font-size: 0.82rem;
+      color: var(--neon-yellow);
+      white-space: pre-line;
+    }
+
+    .card-status-plaque {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--neon-yellow);
+      background: rgba(255, 42, 31, 0.16);
+      border: 1px solid rgba(255, 196, 0, 0.45);
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-price {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--neon-yellow);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-details {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 196, 0, 0.35);
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-orange), var(--neon-yellow));
+      color: #111;
+    }
+
+    .combo-box {
+      max-width: 1180px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+    }
+
+    .combo-card {
+      background: linear-gradient(135deg, #240905 0%, #161218 55%, #231104 100%);
+      border: 2px solid var(--neon-yellow);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .combo-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .combo-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid var(--neon-yellow);
+      flex-shrink: 0;
+    }
+
+    .combo-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--neon-yellow);
+    }
+
+    .combo-desc {
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .combo-cta {
+      text-align: right;
+    }
+
+    .combo-price {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 106, 0, 0.3);
+      background: #060608;
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--neon-orange);
+    }
+
+    .footer-brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-backdrop.open {
+      display: flex !important;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 650px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #121218;
+      border: 1.5px solid var(--neon-orange);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-block {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 196, 0, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .modal-block h4 {
+      color: var(--neon-yellow);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .script-text {
+      white-space: pre-line;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .field-input,
+    .field-textarea,
+    .field-select {
+      width: 100%;
+      margin-top: 6px;
+      background: #09090d;
+      color: #fff;
+      border: 1px solid rgba(255, 196, 0, 0.45);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .remove-btn {
+      background: rgba(255, 42, 31, 0.2);
+      color: #ff8a84;
+      border: 1px solid rgba(255, 42, 31, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <div class="top-banner-kicker">Nova Era Tecnológica • Catálogo Oficial</div>
+    <div class="top-banner-offer">
+      Qualquer módulo por <strong>R$ 47,90</strong> ou <strong>Combo Total (11 Módulos)</strong> por <strong>R$ 147,00</strong>.
+    </div>
+    <div class="countdown-box" aria-live="polite">
+      <span>Tempo restante da condição:</span>
+      <span id="countdown">02:47:09</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#topo" class="brand-link">
+        <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}"
+          src="./logo-fenix-biotech.jpg"
+          alt="Logomarca Fênix BioTech"
+          class="brand-logo-img"
+          onclick="event.preventDefault(); event.stopPropagation(); handleLogoSlotClick();"
+          title="Clique para editar a foto da logo"
+        />
+        <div class="brand-titles">
+          <span class="brand-name">FÊNIX BIOTECH</span>
+          <span class="brand-sub">CONHECIMENTO QUE TRANSFORMA E EVOLUI</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="#catalogo" class="btn-ghost">Catálogo</a>
+        <button type="button" id="authToggleBtn" class="btn-edit" onclick="handleAuthButton()">
+          Entrar / Editar
+        </button>
+        <button type="button" id="logoEditBtn" class="btn-ghost" onclick="openLogoEditorModal()" style="display: none;">
+          Editar Logo
+        </button>
+        <button type="button" class="btn-primary" onclick="openCartModal()">
+          Carrinho (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="hero-emblem-wrap" id="heroEmblemBox" onclick="handleLogoSlotClick()" title="Clique para editar a foto da logo">
+        <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}"
+          src="./logo-fenix-biotech.jpg"
+          alt="Emblema oficial Fênix BioTech"
+          class="hero-emblem-img"
+        />
+        <button type="button" id="heroLogoQuickBtn" class="hero-logo-quick-btn" onclick="event.stopPropagation(); handleLogoSlotClick()">
+          Editar Foto da Logo
+        </button>
+      </div>
+      <div class="hero-wordmark">FÊNIX</div>
+      <div class="hero-biotech">BIOTECH</div>
+      <h1 class="hero-slogan">CONHECIMENTO QUE TRANSFORMA E EVOLUI</h1>
+      <p class="hero-desc">
+        Guias práticos da nova era tecnológica: aprenda do zero em casa a cuidar das unhas, cabelos, penteados e decoração, preparar receitas rápidas na Air Fryer, micro-ondas, forno e fogão, fortalecer a vitalidade por faixa etária e proteger seu celular.
+      </p>
+    </section>
+
+    <section class="filter-section" aria-label="Filtrar módulos por categoria">
+      <button type="button" class="filter-btn active" data-filter="all">Todos (<span id="countAll">11</span>)</button>
+      <button type="button" class="filter-btn" data-filter="casa">Casa &amp; Estilo</button>
+      <button type="button" class="filter-btn" data-filter="saude">Vitalidade &amp; Bem-Estar</button>
+      <button type="button" class="filter-btn" data-filter="tech">Tecnologia &amp; IA</button>
+      <button type="button" class="filter-btn" data-filter="criacao">Criação &amp; Renda</button>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <section class="combo-box">
+      <div class="combo-card">
+        <div class="combo-info">
+          <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}"
+            src="./logo-fenix-biotech.jpg"
+            alt="Combo Total Fênix BioTech"
+            class="combo-logo"
+          />
+          <div>
+            <div class="combo-title">Combo Total — Todos os <span id="comboCountSpan">11</span> Módulos</div>
+            <p class="combo-desc">
+              Acesso completo a todos os catálogos da Fênix BioTech por um valor promocional único, com passo a passo prático, roteiros e prompts.
+            </p>
+          </div>
+        </div>
+        <div class="combo-cta">
+          <div class="combo-price">R$ 147,00</div>
+          <button type="button" class="btn-primary" onclick="addToCart('combo-total', 'Combo Total Fênix BioTech', 147.00)">
+            Adicionar Combo ao Carrinho
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}"
+        src="./logo-fenix-biotech.jpg"
+        alt="Fênix BioTech"
+      />
+      <span>FÊNIX BIOTECH</span>
+    </div>
+    <div>CONHECIMENTO QUE TRANSFORMA E EVOLUI • Todos os direitos reservados.</div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="loginTitle">Entrar para Editar — Fênix BioTech</h3>
+        <button type="button" class="modal-close" onclick="closeLoginModal()">Fechar</button>
+      </div>
+      <p class="card-desc">
+        Digite a senha para editar o catálogo e a foto da logo na página. (Senha: <strong>Brucic@5826</strong>)
+      </p>
+      <div class="modal-block">
+        <label for="editPasswordInput">Senha de acesso:</label>
+        <input type="password" id="editPasswordInput" class="field-input" placeholder="Digite a senha" onkeydown="if(event.key==='Enter'){event.preventDefault();submitLogin();}" />
+        <p id="loginError" style="color: #ff8a84; font-size: 0.84rem; margin-top: 6px; display: none;">
+          Senha incorreta. Tente novamente.
+        </p>
+      </div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn-primary" onclick="submitLogin()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Editor Modal -->
+  <div id="logoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="logoModalTitle">Editar Foto da Logo na Página</h3>
+        <button type="button" class="modal-close" onclick="closeLogoEditorModal()">Fechar</button>
+      </div>
+      <p class="card-desc">
+        Escolha uma foto do aparelho ou informe o caminho/URL da imagem para atualizar a logo na página.
+      </p>
+      <div class="modal-block">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}" id="logoPreviewImg" src="./logo-fenix-biotech.jpg" alt="Prévia da Logo" style="width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--neon-yellow);" />
+          <div class="card-desc">Prévia atual da logo exibida no topo e no emblema central.</div>
+        </div>
+
+        <label for="logoFileInput">Escolher foto da galeria / arquivos:</label>
+        <input type="file" id="logoFileInput" accept="image/*" class="field-input" onchange="handleLogoFileUpload(event)" />
+
+        <label for="logoPathInput" style="display: block; margin-top: 12px;">Ou caminho / URL da imagem:</label>
+        <input type="text" id="logoPathInput" class="field-input" placeholder="./logo-fenix-biotech.jpg" />
+
+        <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" class="btn-ghost" onclick="resetLogoDefault()">Restaurar Padrão</button>
+          <button type="button" class="btn-primary" onclick="applyLogoPath()">Aplicar Logo</button>
+        </div>
+        <small id="logoStatusMsg" class="card-desc" style="display: block; margin-top: 6px;"></small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog Module Edit / Details Modal -->
+  <div id="detailsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalhes do Módulo</h3>
+        <button type="button" class="modal-close" onclick="closeDetailsModal()">Fechar</button>
+      </div>
+
+      <div id="catalogEditorBlock" class="modal-block" style="display: none;">
+        <h4>Editar Item do Catálogo</h4>
+        <label for="editModTitle">Título do módulo:</label>
+        <input type="text" id="editModTitle" class="field-input" />
+
+        <label for="editModCategory" style="display: block; margin-top: 10px;">Categoria:</label>
+        <select id="editModCategory" class="field-select">
+          <option value="casa">Casa &amp; Estilo</option>
+          <option value="saude">Vitalidade &amp; Bem-Estar</option>
+          <option value="tech">Tecnologia &amp; IA</option>
+          <option value="criacao">Criação &amp; Renda</option>
+        </select>
+
+        <label for="editModPrice" style="display: block; margin-top: 10px;">Preço (R$):</label>
+        <input type="number" step="0.01" id="editModPrice" class="field-input" />
+
+        <label for="editModDesc" style="display: block; margin-top: 10px;">Descrição do catálogo:</label>
+        <textarea id="editModDesc" class="field-textarea"></textarea>
+
+        <div style="margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn-primary" onclick="saveCatalogModuleChanges()">Salvar Catálogo</button>
+        </div>
+        <small id="catalogSaveMsg" class="card-desc" style="display: block; margin-top: 6px;"></small>
+      </div>
+
+      <p id="modalDesc" class="card-desc" style="margin-top: 10px;"></p>
+
+      <div class="modal-block">
+        <h4>O que você aprende neste módulo</h4>
+        <div id="modalSteps" class="script-text"></div>
+      </div>
+
+      <div class="modal-block">
+        <h4>Roteiro de Locução Padronizado</h4>
+        <div id="modalScript" class="script-text"></div>
+      </div>
+
+      <div class="modal-block">
+        <h4>Prompt de Vídeo em IA</h4>
+        <div id="modalPrompt" class="script-text"></div>
+      </div>
+
+      <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <strong id="modalPrice" class="card-price"></strong>
+        <button type="button" id="modalAddBtn" class="btn-primary">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="cartTitle">Seu Carrinho — Fênix BioTech</h3>
+        <button type="button" class="modal-close" onclick="closeCartModal()">Fechar</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span>Total:</span>
+        <strong id="cartTotal" class="card-price">R$ 0,00</strong>
+      </div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button type="button" class="btn-primary" onclick="checkoutDemo()">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_LOGO_SRC = "./logo-fenix-biotech.jpg";
+    const UNIT_PRICE = 47.90;
+    const ADMIN_PASS = "Brucic@5826";
+    const CATALOG_STORAGE_KEY = "fenix_biotech_catalog_v1";
+    const LOGO_STORAGE_KEY = "fenix_biotech_logo_v1";
+
+    const defaultModulesData = [
+      {
+        id: "receitas-rapidas",
+        category: "casa",
+        badge: "Casa & Cozinha",
+        title: "Receitas Rápidas (Air Fryer, Micro-ondas, Forno & Fogão)",
+        price: UNIT_PRICE,
+        desc: "Preparos práticos, saborosos e rápidos no dia a dia usando Air Fryer, micro-ondas, forno e fogão.",
+        steps: "• Tempero e preparo rápido dos ingredientes
+• Pontos ideais na Air Fryer, forno, micro-ondas e fogão
+• Finalização prática para refeições sem perder tempo",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Hoje eu vou te mostrar receitas rápidas e saborosas na Air Fryer, no micro-ondas, no forno e no fogão, sem complicação. Let's go!",
+        prompt: "detailed step-by-step quick cooking recipes tutorial video lesson for Fenix BioTech using air fryer, microwave, oven, and stove, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "autocuidado-casa",
+        category: "casa",
+        badge: "Cuidados em Casa",
+        title: "Autocuidado em Casa: Unhas, Cabelos, Penteados & Decoração do Zero",
+        price: UNIT_PRICE,
+        desc: "Guia caseiro acessível para donas de casa e iniciantes aprenderem do zero a cuidar das unhas, cabelos, penteados e decorar a casa.",
+        steps: "• Cuidados simples e duradouros com unhas em casa
+• Hidratação, finalização e penteados fáceis para o dia a dia
+• Toques de decoração caseira para deixar o ambiente acolhedor",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Aprenda do zero em casa a cuidar das unhas, hidratar os cabelos, fazer penteados práticos e deixar sua casa mais bonita com decoração simples. Let's go!",
+        prompt: "detailed step-by-step home self-care tutorial for beginners and homemakers covering nail care, hair care, easy hairstyles, and cozy home decor for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "automaquiagem-express",
+        category: "casa",
+        badge: "Beleza Prática",
+        title: "Automaquiagem Express",
+        price: UNIT_PRICE,
+        desc: "Passo a passo direto da preparação de pele leve ao acabamento marcante para o dia a dia ou eventos.",
+        steps: "• Preparação de pele e uniformização natural
+• Esfumado simples e definição do olhar
+• Finalização rápida e duradoura",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Veja como fazer uma automaquiagem express bonita e prática do início ao fim. Let's go!",
+        prompt: "detailed step-by-step express self-makeup tutorial video lesson for Fenix BioTech from skin prep to eye blending and finish, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "vitalidade-idosos",
+        category: "saude",
+        badge: "Vitalidade 60+",
+        title: "Vitalidade para Pessoas Idosas",
+        price: UNIT_PRICE,
+        desc: "Rotinas seguras e acolhedoras focadas em mobilidade suave, equilíbrio, prevenção de quedas e disposição diária.",
+        steps: "• Alongamentos leves e mobilidade articular com segurança
+• Exercícios simples de equilíbrio e postura
+• Hábitos diários de hidratação e energia tranquila",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Cuidados práticos e seguros de vitalidade para pessoas idosas manterem a mobilidade e o bem-estar todos os dias. Let's go!",
+        prompt: "gentle safe mobility, balance, and daily vitality routine tutorial for older adults for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "vitalidade-jovens",
+        category: "saude",
+        badge: "Vitalidade Jovem",
+        title: "Vitalidade para Pessoas Jovens",
+        price: UNIT_PRICE,
+        desc: "Estratégias práticas para manter energia constante, foco mental, boa recuperação e constância na rotina.",
+        steps: "• Organização de energia ao longo do dia
+• Movimento, mobilidade e recuperação muscular
+• Sono e hábitos que sustentam o foco",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Descubra como manter energia, foco e recuperação na rotina corrida da vida jovem. Let's go!",
+        prompt: "practical energy, focus, movement, and recovery routine tutorial for young adults for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "celular-seguro",
+        category: "tech",
+        badge: "Segurança Digital",
+        title: "Celular Seguro & Proteção Digital",
+        price: UNIT_PRICE,
+        desc: "Módulo dedicado a deixar o celular mais seguro e organizado contra golpes, links falsos e acessos indevidos.",
+        steps: "• Ajustes de tela, fonte e notificações essenciais
+• Verificação em duas etapas e senhas seguras
+• Como identificar e bloquear golpes e mensagens suspeitas",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Aprenda a configurar seu celular com segurança e se proteger contra golpes digitais no dia a dia. Let's go!",
+        prompt: "clear smartphone security, two-step verification, and anti-scam protection tutorial for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "pack-ia-produtividade",
+        category: "tech",
+        badge: "IA & Produtividade",
+        title: "Pack IA & Produtividade",
+        price: UNIT_PRICE,
+        desc: "Comandos prontos e métodos simples para ganhar tempo na escrita, planejamento, estudos e organização diária.",
+        steps: "• Como estruturar comandos claros na IA
+• Modelos prontos para resumos, planos e tarefas
+• Automação de rotinas repetitivas",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Use comandos prontos de inteligência artificial para ganhar horas de produtividade na sua rotina. Let's go!",
+        prompt: "practical AI prompts and daily productivity workflow tutorial for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "bem-estar-pet",
+        category: "saude",
+        badge: "Cuidado Pet",
+        title: "Bem-Estar Pet",
+        price: UNIT_PRICE,
+        desc: "Cuidados práticos e carinhosos para o bem-estar do seu pet em casa, com referência da cachorrinha.",
+        steps: "• Petiscos naturais seguros e cuidados básicos
+• Higiene, escovação e conforto diário
+• Brincadeiras para gastar energia e reduzir o tédio",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Veja cuidados simples e seguros para deixar seu pet feliz e saudável em casa. Let's go!",
+        prompt: "pet care and wellness tutorial featuring a small black Lhasa Apso dog with white belly markings for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "fotografia-mobile",
+        category: "criacao",
+        badge: "Foto & Edição",
+        title: "Fotografia Mobile & Edição",
+        price: UNIT_PRICE,
+        desc: "Como tirar fotos mais nítidas e bem enquadradas no celular e fazer ajustes rápidos de cor e luz.",
+        steps: "• Iluminação natural, limpeza da lente e enquadramento
+• Ajustes de exposição, contraste e nitidez
+• Comparação antes e depois com naturalidade",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Transforme suas fotos do celular com luz, enquadramento e edição rápida. Let's go!",
+        prompt: "mobile photography framing, natural lighting, and quick photo editing tutorial for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "figurinhas-presets",
+        category: "criacao",
+        badge: "Redes Sociais",
+        title: "Figurinhas & Presets para Instagram",
+        price: UNIT_PRICE,
+        desc: "Figurinha temática do dia a dia e presets prontos para deixar Stories e feed com identidade visual harmônica.",
+        steps: "• Como usar figurinhas prontas nos Stories
+• Aplicação de presets para padronizar cores
+• Dicas rápidas para postagens consistentes",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Deixe seus Stories e fotos com figurinhas e presets prontos em poucos toques. Let's go!",
+        prompt: "Instagram stickers and color presets tutorial for Stories and feed posts for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      },
+      {
+        id: "croche-lucrativo",
+        category: "criacao",
+        badge: "Artesanato & Renda",
+        title: "Crochê Lucrativo",
+        price: UNIT_PRICE,
+        desc: "Passo a passo do início ao acabamento de peças em crochê, como tapetes, com foco em qualidade e venda.",
+        steps: "• Escolha de fio e agulha, nó inicial e anel mágico
+• Carreiras uniformes e controle de aumentos
+• Arremate caprichado para valorizar a peça",
+        script: "Bem-vinda à Fênix BioTech — aqui o ensinamento de tudo um pouco você encontra aqui! Aprenda o passo a passo do crochê do início ao acabamento para encantar e vender. Let's go!",
+        prompt: "step-by-step crochet rug tutorial from magic ring and stitches to neat finishing for Fenix BioTech, standardized young female Brazilian Portuguese voiceover with an energetic, warm, clear, engaging tone and dynamic rhythm, video language Portuguese"
+      }
+    ];
+
+    function loadCatalog() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CATALOG_STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (_) {}
+      return defaultModulesData.map((m) => ({ ...m }));
+    }
+
+    function persistCatalog() {
+      localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(modulesData));
+    }
+
+    function loadLogo() {
+      try {
+        return localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_LOGO_SRC;
+      } catch (_) {
+        return DEFAULT_LOGO_SRC;
+      }
+    }
+
+    function applyLogoToPage(src) {
+      document.querySelectorAll(".brand-logo-img, .hero-emblem-img, .card-mini-logo, .combo-logo, .footer-brand img").forEach((img) => {
+        img.src = src;
+      });
+      const preview = document.getElementById("logoPreviewImg");
+      if (preview) preview.src = src;
+    }
+
+    let modulesData = loadCatalog();
+    let currentLogoSrc = loadLogo();
+    let currentFilter = "all";
+    let cart = [];
+    let isLoggedIn = false;
+    let activeModuleId = null;
+    let pendingActionAfterLogin = null;
+
+    function updateAuthUI() {
+      const btn = document.getElementById("authToggleBtn");
+      const logoBtn = document.getElementById("logoEditBtn");
+      const quickBtn = document.getElementById("heroLogoQuickBtn");
+      if (isLoggedIn) {
+        btn.textContent = "Editando (Sair)";
+        btn.classList.add("active");
+        logoBtn.style.display = "inline-flex";
+        if (quickBtn) quickBtn.textContent = "Trocar Foto da Logo";
+      } else {
+        btn.textContent = "Entrar / Editar";
+        btn.classList.remove("active");
+        logoBtn.style.display = "none";
+        if (quickBtn) quickBtn.textContent = "Editar Foto da Logo";
+      }
+    }
+
+    function openLoginModal(afterAction = null) {
+      pendingActionAfterLogin = afterAction;
+      document.getElementById("editPasswordInput").value = "";
+      document.getElementById("loginError").style.display = "none";
+      const lm = document.getElementById("loginModal"); lm.classList.add("open"); lm.style.display = "flex"; setTimeout(() => { const inp = document.getElementById("editPasswordInput"); if (inp) inp.focus(); }, 60);
+    }
+
+    function handleAuthButton() {
+      if (isLoggedIn) {
+        isLoggedIn = false;
+        pendingActionAfterLogin = null;
+        updateAuthUI();
+        renderCatalog();
+      } else {
+        openLoginModal(null);
+      }
+    }
+
+    function handleLogoSlotClick() {
+      if (isLoggedIn) {
+        openLogoEditorModal();
+      } else {
+        openLoginModal("edit-logo");
+      }
+    }
+
+    function closeLoginModal() {
+      const lm = document.getElementById("loginModal"); lm.classList.remove("open"); lm.style.display = "none";
+    }
+
+    function submitLogin() {
+      const pass = document.getElementById("editPasswordInput").value;
+      if (pass === ADMIN_PASS) {
+        isLoggedIn = true;
+        updateAuthUI();
+        closeLoginModal();
+        renderCatalog();
+        if (pendingActionAfterLogin === "edit-logo") {
+          pendingActionAfterLogin = null;
+          openLogoEditorModal();
+        }
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+
+    function openLogoEditorModal() {
+      if (!isLoggedIn) {
+        openLoginModal("edit-logo");
+        return;
+      }
+      document.getElementById("logoPathInput").value = currentLogoSrc.startsWith("data:") ? "" : currentLogoSrc;
+      document.getElementById("logoPreviewImg").src = currentLogoSrc;
+      document.getElementById("logoStatusMsg").textContent = "";
+      const lgm = document.getElementById("logoModal"); lgm.classList.add("open"); lgm.style.display = "flex";
+    }
+
+    function closeLogoEditorModal() {
+      const lgm = document.getElementById("logoModal"); lgm.classList.remove("open"); lgm.style.display = "none";
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentLogoSrc = e.target.result;
+        localStorage.setItem(LOGO_STORAGE_KEY, currentLogoSrc);
+        applyLogoToPage(currentLogoSrc);
+        document.getElementById("logoStatusMsg").textContent = "Foto da logo atualizada na página!";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoPath() {
+      const val = document.getElementById("logoPathInput").value.trim();
+      if (!val) {
+        document.getElementById("logoStatusMsg").textContent = "Informe um caminho/URL ou escolha uma foto.";
+        return;
+      }
+      currentLogoSrc = val;
+      localStorage.setItem(LOGO_STORAGE_KEY, currentLogoSrc);
+      applyLogoToPage(currentLogoSrc);
+      document.getElementById("logoStatusMsg").textContent = "Foto da logo atualizada na página!";
+    }
+
+    function resetLogoDefault() {
+      currentLogoSrc = DEFAULT_LOGO_SRC;
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      applyLogoToPage(currentLogoSrc);
+      document.getElementById("logoPathInput").value = DEFAULT_LOGO_SRC;
+      document.getElementById("logoStatusMsg").textContent = "Logo restaurada para o padrão.";
+    }
+
+    function formatBRL(value) {
+      return Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function updateCounts() {
+      document.getElementById("countAll").textContent = modulesData.length;
+      document.getElementById("comboCountSpan").textContent = modulesData.length;
+    }
+
+    function renderCatalog() {
+      updateCounts();
+      const grid = document.getElementById("catalogGrid");
+      const filtered = currentFilter === "all"
+        ? modulesData
+        : modulesData.filter((m) => m.category === currentFilter);
+
+      grid.innerHTML = filtered.map((mod) => `
+        <article class="catalog-card">
+          <div>
+            <div class="card-top">
+              <img onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./logo-fenix-biotech.jpg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%23121218%22/><polygon points=%2260,15 95,55 75,65 88,100 60,82 32,100 45,65 25,55%22 fill=%22none%22 stroke=%22%23ff6a00%22 stroke-width=%224%22/><circle cx=%2260%22 cy=%2245%22 r=%228%22 fill=%22%23ffc400%22/></svg>';}" src="${currentLogoSrc}" alt="Fênix BioTech" class="card-mini-logo" />
+              <span class="card-badge">${mod.badge}</span>
+            </div>
+            <div class="card-visor">
+              <h2 class="card-title">${mod.title}</h2>
+              <p class="card-desc">${mod.desc}</p>
+            </div>
+            <div class="card-status-plaque">DISPONÍVEL NO CATÁLOGO</div>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">${formatBRL(mod.price)}</span>
+            <div class="card-actions">
+              <button type="button" class="btn-sm btn-details" onclick="openDetailsModal('${mod.id}')">
+                ${isLoggedIn ? "Editar / Detalhes" : "Detalhes"}
+              </button>
+              <button type="button" class="btn-sm btn-add" onclick="addToCart('${mod.id}', '${mod.title.replace(/'/g, "\'")}', ${mod.price})">Comprar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    function openDetailsModal(id) {
+      const mod = modulesData.find((m) => m.id === id);
+      if (!mod) return;
+      activeModuleId = id;
+
+      document.getElementById("modalTitle").textContent = mod.title;
+      document.getElementById("modalDesc").textContent = mod.desc;
+      document.getElementById("modalSteps").textContent = mod.steps;
+      document.getElementById("modalScript").textContent = mod.script;
+      document.getElementById("modalPrompt").textContent = mod.prompt;
+      document.getElementById("modalPrice").textContent = formatBRL(mod.price);
+
+      const editorBlock = document.getElementById("catalogEditorBlock");
+      if (isLoggedIn) {
+        editorBlock.style.display = "block";
+        document.getElementById("editModTitle").value = mod.title;
+        document.getElementById("editModCategory").value = mod.category;
+        document.getElementById("editModPrice").value = mod.price;
+        document.getElementById("editModDesc").value = mod.desc;
+        document.getElementById("catalogSaveMsg").textContent = "";
+      } else {
+        editorBlock.style.display = "none";
+      }
+
+      const addBtn = document.getElementById("modalAddBtn");
+      addBtn.onclick = () => {
+        addToCart(mod.id, mod.title, mod.price);
+        closeDetailsModal();
+      };
+      const dm = document.getElementById("detailsModal"); dm.classList.add("open"); dm.style.display = "flex";
+    }
+
+    function saveCatalogModuleChanges() {
+      if (!isLoggedIn || !activeModuleId) return;
+      const mod = modulesData.find((m) => m.id === activeModuleId);
+      if (!mod) return;
+
+      const newTitle = document.getElementById("editModTitle").value.trim();
+      const newCategory = document.getElementById("editModCategory").value;
+      const newPrice = parseFloat(document.getElementById("editModPrice").value);
+      const newDesc = document.getElementById("editModDesc").value.trim();
+
+      if (newTitle) mod.title = newTitle;
+      mod.category = newCategory;
+      if (!Number.isNaN(newPrice) && newPrice >= 0) mod.price = newPrice;
+      if (newDesc) mod.desc = newDesc;
+
+      persistCatalog();
+      renderCatalog();
+      document.getElementById("modalTitle").textContent = mod.title;
+      document.getElementById("modalDesc").textContent = mod.desc;
+      document.getElementById("modalPrice").textContent = formatBRL(mod.price);
+      document.getElementById("catalogSaveMsg").textContent = "Catálogo atualizado na página!";
+    }
+
+    function closeDetailsModal() {
+      const dm = document.getElementById("detailsModal"); dm.classList.remove("open"); dm.style.display = "none";
+      activeModuleId = null;
+    }
+
+    function addToCart(id, title, price) {
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, title, price, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((item) => item.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const itemsContainer = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p class="card-desc">Seu carrinho está vazio no momento.</p>`;
+      } else {
+        itemsContainer.innerHTML = cart.map((item) => `
+          <div class="cart-item-row">
+            <div>
+              <strong>${item.title}</strong><br />
+              <small class="card-desc">${item.qty}x ${formatBRL(item.price)}</small>
+            </div>
+            <button type="button" class="remove-btn" onclick="removeFromCart('${item.id}')">Remover</button>
+          </div>
+        `).join("");
+      }
+
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById("cartTotal").textContent = formatBRL(total);
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      const cm = document.getElementById("cartModal"); cm.classList.add("open"); cm.style.display = "flex";
+    }
+
+    function closeCartModal() {
+      const cm = document.getElementById("cartModal"); cm.classList.remove("open"); cm.style.display = "none";
+    }
+
+    function checkoutDemo() {
+      if (cart.length === 0) {
+        alert("Adicione pelo menos um módulo ou o Combo Total antes de finalizar.");
+        return;
+      }
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      alert(`Pedido preparado na Fênix BioTech! Total: ${formatBRL(total)}.`);
+    }
+
+    let remainingSeconds = (2 * 3600) + (47 * 60) + 9;
+    const countdownEl = document.getElementById("countdown");
+    setInterval(() => {
+      if (remainingSeconds > 0) {
+        remainingSeconds -= 1;
+      }
+      const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      countdownEl.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    applyLogoToPage(currentLogoSrc);
+    updateAuthUI();
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
